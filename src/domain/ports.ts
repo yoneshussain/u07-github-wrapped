@@ -14,3 +14,8 @@ export type Writer = {
 };
 
 // Porten för de sparade åren skriver ni själva.
+
+export type SavedYears = {
+  saveUser(username: string): void;
+  getUsers(storageKey: string): string[];
+};
