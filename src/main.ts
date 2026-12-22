@@ -1,8 +1,15 @@
 import { githubFake } from "./data/github-fake";
+import { githubLive } from "./data/github-live";
 import { isValidLogin } from "./domain/login";
 import type { GitHubSource } from "./domain/ports";
 import { activeDays, total } from "./domain/stats";
-import { renderError, renderForm, renderLoading, renderNotFound, renderYear } from "./ui/render";
+import {
+  renderError,
+  renderForm,
+  renderLoading,
+  renderNotFound,
+  renderYear,
+} from "./ui/render";
 import { navigate, startRouter, type Params } from "./ui/router";
 
 // main.ts är den enda filen som känner till alla delar.
@@ -11,11 +18,11 @@ import { navigate, startRouter, type Params } from "./ui/router";
 // Än så länge finns bara den falska adaptern. När ni har skrivit den riktiga
 // väljer ni mellan dem här, till exempel med ?live i adressen:
 //
-//   const live = new URLSearchParams(location.search).has("live");
-//   const github: GitHubSource = live ? githubLive : githubFake;
+const live = new URLSearchParams(location.search).has("live");
+const github: GitHubSource = live ? githubLive : githubFake;
 //
 // Samma sak gäller skribenten och de sparade åren.
-const github: GitHubSource = githubFake;
+//const github: GitHubSource = githubFake;
 
 function findApp(): HTMLElement {
   const element = document.querySelector<HTMLElement>("#app");
@@ -48,7 +55,10 @@ async function showYear(params: Params): Promise<void> {
     const year = await github.getYear(login);
     renderYear(app, year.login, total(year.days), activeDays(year.days));
   } catch (error) {
-    renderError(app, error instanceof Error ? error.message : "Något gick fel.");
+    renderError(
+      app,
+      error instanceof Error ? error.message : "Något gick fel.",
+    );
   }
 }
 
