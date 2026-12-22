@@ -17,5 +17,5 @@ export type Writer = {
 
 export type SavedYears = {
   saveUser(username: string): void;
-  getUsers(storageKey: string): string[];
+  getUsers(): string[];
 };
