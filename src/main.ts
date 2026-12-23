@@ -1,7 +1,7 @@
 import { githubFake } from "./data/github-fake";
 import { isValidLogin } from "./domain/login";
 import type { GitHubSource } from "./domain/ports";
-import { activeDays, total } from "./domain/stats";
+import { activeDays, total, bestDay } from "./domain/stats";
 import { renderError, renderForm, renderLoading, renderNotFound, renderYear } from "./ui/render";
 import { navigate, startRouter, type Params } from "./ui/router";
 
@@ -46,11 +46,18 @@ async function showYear(params: Params): Promise<void> {
   renderLoading(app, "Hämtar året …");
   try {
     const year = await github.getYear(login);
-    renderYear(app, year.login, total(year.days), activeDays(year.days));
+    renderYear(app, year.login, total(year.days), activeDays(year.days), bestDay(year.days));
   } catch (error) {
     renderError(app, error instanceof Error ? error.message : "Något gick fel.");
   }
 }
+
+async function testBestDay() {
+  const year = await githubFake.getYear("testuser");
+  console.log(bestDay(year.days));
+}
+
+testBestDay();
 
 // --- Allt annat ---
 

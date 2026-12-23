@@ -13,3 +13,13 @@ export function total(days: Day[]): number {
 export function activeDays(days: Day[]): number {
   return days.filter((day) => day.count > 0).length;
 }
+
+export function bestDay(days: Day[]): Day | null {
+  return days.reduce<Day | null>((best, day) => {
+    if (best === null || day.count > best.count) {
+      return day;
+    }
+
+    return best;
+  }, null);
+}
