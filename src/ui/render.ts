@@ -44,6 +44,8 @@ export function renderYear(
   total: number,
   active: number,
   best: Day | null,
+  streak: number,
+  language: string | null,
 ): void {
   const number = text("p", `${total} bidrag`);
   number.className = "number";
@@ -53,6 +55,9 @@ export function renderYear(
 
   const bestDate = text("p", `Bästa dagen: ${best.date ?? "Ingen aktivitet"}`);
   const bestCount = text("p", `Antal bidrag: ${best.count ?? 0}`);
+  const streakText = text("p", `Längsta sviten: ${streak} dagar`);
+  const languageText = text("p", `Mest använda språket: ${language ?? "Inget språk"}`,
+  );
 
   root.replaceChildren(
     text("h1", `${login}, året i kod`),
@@ -60,6 +65,8 @@ export function renderYear(
     number2,
     bestDate,
     bestCount,
+    streakText,
+    languageText,
     link("Ett år till", "#/"),
   );
 }

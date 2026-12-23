@@ -1,7 +1,13 @@
 import { githubFake } from "./data/github-fake";
 import { isValidLogin } from "./domain/login";
 import type { GitHubSource } from "./domain/ports";
-import { activeDays, total, bestDay } from "./domain/stats";
+import {
+  activeDays,
+  total,
+  bestDay,
+  longestStreak,
+  topLanguage,
+} from "./domain/stats";
 import {
   renderError,
   renderForm,
@@ -10,6 +16,8 @@ import {
   renderYear,
 } from "./ui/render";
 import { navigate, startRouter, type Params } from "./ui/router";
+// import "./domain/stats.test";  // Testerna körs automatiskt när main.ts importeras
+
 
 // main.ts är den enda filen som känner till alla delar.
 // Här väljs adaptrarna, och här kopplas vägarna till vyerna.
@@ -52,10 +60,6 @@ async function showYear(params: Params): Promise<void> {
   renderLoading(app, "Hämtar året …");
   try {
     const year = await github.getYear(login);
-    const best = bestDay(year.days);
-
-    //Test om bestDay funkar
-    //console.log("Bäste dagen i showYear:", best);
 
     renderYear(
       app,
@@ -63,6 +67,8 @@ async function showYear(params: Params): Promise<void> {
       total(year.days),
       activeDays(year.days),
       bestDay(year.days),
+      longestStreak(year.days),
+      topLanguage(year.repos),
     );
   } catch (error) {
     renderError(
@@ -71,7 +77,6 @@ async function showYear(params: Params): Promise<void> {
     );
   }
 }
-
 
 // --- Allt annat ---
 
