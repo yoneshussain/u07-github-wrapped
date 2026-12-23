@@ -16,10 +16,9 @@ export function activeDays(days: Day[]): number {
 
 export function bestDay(days: Day[]): Day | null {
   return days.reduce<Day | null>((best, day) => {
-    if (best === null || day.count > best.count) {
+    if (day.count > 0 && (best === null || day.count > best.count)) {
       return day;
     }
-
     return best;
   }, null);
 }
