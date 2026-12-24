@@ -1,6 +1,7 @@
 import { githubFake } from "./data/github-fake";
 import { savedFake } from "./data/saved-fake";
 import { writerFake } from "./data/writer-fake";
+import { toFacts } from "./domain/facts";
 import { isValidLogin } from "./domain/login";
 import type { GitHubSource, SavedYears, Writer } from "./domain/ports";
 import {
@@ -10,6 +11,7 @@ import {
   topLanguage,
   total,
 } from "./domain/stats";
+import type { Year } from "./domain/year";
 import {
   renderError,
   renderForm,
@@ -81,7 +83,7 @@ async function showYear(params: Params): Promise<void> {
     const isSaved = saved.getUsers().includes(year.login);
     renderSaveButton(app, isSaved, () => saved.saveUser(year.login));
 
-    void showSummary();
+    void showSummary(year);
   } catch (error) {
     renderError(
       app,
@@ -92,10 +94,17 @@ async function showYear(params: Params): Promise<void> {
 
 // Skribenten körs efter att statistiken syns. Går något fel här
 // ska statistiken stå kvar, därför har den ett eget try/catch.
-async function showSummary(): Promise<void> {
+async function showSummary(year: Year): Promise<void> {
   try {
-    // Kort 06 ersätter den tomma listan med riktiga faktameningar.
-    const summary = await writer.write([]);
+    const facts = toFacts({
+      login: year.login,
+      total: total(year.days),
+      activeDays: activeDays(year.days),
+      bestDay: bestDay(year.days),
+      longestStreak: longestStreak(year.days),
+      topLanguage: topLanguage(year.repos),
+    });
+    const summary = await writer.write(facts);
     renderSummary(app, summary);
   } catch {
     renderSummary(app, "Sammanfattningen kunde inte hämtas just nu.");
