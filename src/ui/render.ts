@@ -1,5 +1,6 @@
 // Det som syns på sidan. UI:t vet inte varifrån datan kommer.
 // Text utifrån sätts med textContent, aldrig med innerHTML.
+import type { Day } from "../domain/year";
 
 function text(tag: string, content: string): HTMLElement {
   const element = document.createElement(tag);
@@ -14,7 +15,10 @@ function link(content: string, href: string): HTMLAnchorElement {
   return element;
 }
 
-export function renderForm(root: HTMLElement, onSubmit: (login: string) => void): void {
+export function renderForm(
+  root: HTMLElement,
+  onSubmit: (login: string) => void,
+): void {
   const input = document.createElement("input");
   input.name = "login";
   input.required = true;
@@ -34,14 +38,43 @@ export function renderForm(root: HTMLElement, onSubmit: (login: string) => void)
   input.focus();
 }
 
-export function renderYear(root: HTMLElement, login: string, total: number, active: number): void {
-  const number = text("p", `${total} bidrag`);
-  number.className = "number";
-  
-    const number2 = text("p", `${active} aktiva dagar`);
-  number.className = "number";
+export function renderYear(
+  root: HTMLElement,
+  login: string,
+  total: number,
+  active: number,
+  best: Day | null,
+  streak: number,
+  language: string | null,
+): void {
+  const statsContainer = document.createElement("section");
+  statsContainer.className = "stats-grid";
 
-  root.replaceChildren(text("h1", `${login}, året i kod`), number, number2, link("Ett år till", "#/"));
+  statsContainer.append(
+    statsCard("Totala bidrag", String(total)),
+    statsCard("Aktiva dagar", String(active)),
+    statsCard(
+      "Bästa dagen",
+      best?.date ?? "Ingen aktivitet",
+      `${best?.count ?? 0} bidrag`,
+    ),
+    statsCard("Längsta sviten", `${streak} dagar`),
+    statsCard("Mest använda språket", language ?? "Inget språk"),
+  );
+
+  const activityMessage = text(
+    "p",
+    "Ingen GitHub-aktivitet hittades för det här året.",
+  );
+
+  activityMessage.className = "empty-state";
+
+  root.replaceChildren(
+    text("h1", `${login}, året i kod`),
+    ...(total === 0 ? [activityMessage] : []),
+    statsContainer,
+    link("Ett år till", "#/"),
+  );
 }
 
 export function renderLoading(root: HTMLElement, message: string): void {
@@ -51,9 +84,36 @@ export function renderLoading(root: HTMLElement, message: string): void {
 export function renderError(root: HTMLElement, message: string): void {
   const error = text("p", message);
   error.className = "error";
-  root.replaceChildren(text("h1", "Något gick snett"), error, link("Tillbaka", "#/"));
+  root.replaceChildren(
+    text("h1", "Något gick snett"),
+    error,
+    link("Tillbaka", "#/"),
+  );
 }
 
 export function renderNotFound(root: HTMLElement): void {
-  root.replaceChildren(text("h1", "Sidan finns inte"), link("Till startsidan", "#/"));
+  root.replaceChildren(
+    text("h1", "Sidan finns inte"),
+    link("Till startsidan", "#/"),
+  );
+}
+
+function statsCard(
+  title: string,
+  value: string,
+  description?: string,
+): HTMLElement {
+  const card = document.createElement("article");
+  card.className = "stats-card";
+
+  const heading = text("h2", title);
+  const number = text("p", value);
+  number.className = "stats-value";
+
+  card.append(heading, number);
+
+  if (description) {
+    card.append(text("p", description));
+  }
+  return card;
 }
