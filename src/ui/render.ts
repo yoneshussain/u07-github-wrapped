@@ -62,8 +62,16 @@ export function renderYear(
     statsCard("Mest använda språket", language ?? "Inget språk"),
   );
 
+  const activityMessage = text(
+    "p",
+    "Ingen GitHub-aktivitet hittades för det här året.",
+  );
+
+  activityMessage.className = "empty-state";
+
   root.replaceChildren(
     text("h1", `${login}, året i kod`),
+    ...(total === 0 ? [activityMessage] : []),
     statsContainer,
     link("Ett år till", "#/"),
   );
