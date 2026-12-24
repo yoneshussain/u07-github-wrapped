@@ -106,3 +106,37 @@ blockquote {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* Statistics cards */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.stats-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.stats-card h2 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+}
+
+.stats-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0.75rem 0;
+}
+
+.stats-card:last-child {
+  grid-column: 1 / -1;
+}

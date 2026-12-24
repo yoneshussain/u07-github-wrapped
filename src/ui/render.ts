@@ -47,26 +47,24 @@ export function renderYear(
   streak: number,
   language: string | null,
 ): void {
-  const number = text("p", `${total} bidrag`);
-  number.className = "number";
+  const statsContainer = document.createElement("section");
+  statsContainer.className = "stats-grid";
 
-  const number2 = text("p", `${active} aktiva dagar`);
-  number.className = "number";
-
-  const bestDate = text("p", `Bästa dagen: ${best.date ?? "Ingen aktivitet"}`);
-  const bestCount = text("p", `Antal bidrag: ${best.count ?? 0}`);
-  const streakText = text("p", `Längsta sviten: ${streak} dagar`);
-  const languageText = text("p", `Mest använda språket: ${language ?? "Inget språk"}`,
+  statsContainer.append(
+    statsCard("Totala bidrag", String(total)),
+    statsCard("Aktiva dagar", String(active)),
+    statsCard(
+      "Bästa dagen",
+      best?.date ?? "Ingen aktivitet",
+      `${best?.count ?? 0} bidrag`,
+    ),
+    statsCard("Längsta sviten", `${streak} dagar`),
+    statsCard("Mest använda språket", language ?? "Inget språk"),
   );
 
   root.replaceChildren(
     text("h1", `${login}, året i kod`),
-    number,
-    number2,
-    bestDate,
-    bestCount,
-    streakText,
-    languageText,
+    statsContainer,
     link("Ett år till", "#/"),
   );
 }
@@ -90,4 +88,24 @@ export function renderNotFound(root: HTMLElement): void {
     text("h1", "Sidan finns inte"),
     link("Till startsidan", "#/"),
   );
+}
+
+function statsCard(
+  title: string,
+  value: string,
+  description?: string,
+): HTMLElement {
+  const card = document.createElement("article");
+  card.className = "stats-card";
+
+  const heading = text("h2", title);
+  const number = text("p", value);
+  number.className = "stats-value";
+
+  card.append(heading, number);
+
+  if (description) {
+    card.append(text("p", description));
+  }
+  return card;
 }
