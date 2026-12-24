@@ -3,7 +3,13 @@ import { savedFake } from "./data/saved-fake";
 import { writerFake } from "./data/writer-fake";
 import { isValidLogin } from "./domain/login";
 import type { GitHubSource, SavedYears, Writer } from "./domain/ports";
-import { activeDays, total } from "./domain/stats";
+import {
+  activeDays,
+  bestDay,
+  longestStreak,
+  topLanguage,
+  total,
+} from "./domain/stats";
 import {
   renderError,
   renderForm,
@@ -15,6 +21,7 @@ import {
   renderYear,
 } from "./ui/render";
 import { navigate, startRouter, type Params } from "./ui/router";
+// import "./domain/stats.test";  // Testerna körs automatiskt när main.ts importeras
 
 // main.ts är den enda filen som känner till alla delar.
 // Här väljs adaptrarna, och här kopplas vägarna till vyerna.
@@ -59,7 +66,16 @@ async function showYear(params: Params): Promise<void> {
   renderLoading(app, "Hämtar året …");
   try {
     const year = await github.getYear(login);
-    renderYear(app, year.login, total(year.days), activeDays(year.days));
+
+    renderYear(
+      app,
+      year.login,
+      total(year.days),
+      activeDays(year.days),
+      bestDay(year.days),
+      longestStreak(year.days),
+      topLanguage(year.repos),
+    );
 
     // Knappen säger bara till. Här bestäms att namnet sparas via porten.
     const isSaved = saved.getUsers().includes(year.login);
