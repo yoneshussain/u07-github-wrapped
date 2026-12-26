@@ -77,6 +77,53 @@ export function renderYear(
   );
 }
 
+// Lägger till AI-texten under statistiken som redan syns.
+// Statistiken ritas först, texten kommer när skribenten har svarat.
+export function renderSummary(root: HTMLElement, summary: string): void {
+  const paragraph = text("p", summary);
+  paragraph.className = "summary";
+  root.append(paragraph);
+}
+
+// Lägger till Spara-knappen under statistiken.
+// Vyn vet inte hur namnet sparas, den anropar bara onSave.
+export function renderSaveButton(
+  root: HTMLElement,
+  isSaved: boolean,
+  onSave: () => void,
+): void {
+  const button = document.createElement("button");
+  button.textContent = isSaved ? "Sparat" : "Spara";
+  button.disabled = isSaved;
+  button.addEventListener("click", () => {
+    onSave();
+    button.textContent = "Sparat";
+    button.disabled = true;
+  });
+  root.append(button);
+}
+
+// Sidan #/sparade: en länk per sparat namn, eller en text om listan är tom.
+export function renderSaved(root: HTMLElement, usernames: string[]): void {
+  const heading = text("h1", "Sparade år");
+  if (usernames.length === 0) {
+    root.replaceChildren(
+      heading,
+      text("p", "Du har inte sparat något år än."),
+      link("Till startsidan", "#/"),
+    );
+    return;
+  }
+
+  const list = document.createElement("ul");
+  for (const username of usernames) {
+    const item = document.createElement("li");
+    item.append(link(username, `#/u/${encodeURIComponent(username)}`));
+    list.append(item);
+  }
+  root.replaceChildren(heading, list);
+}
+
 export function renderLoading(root: HTMLElement, message: string): void {
   root.replaceChildren(text("p", message));
 }
