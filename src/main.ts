@@ -1,6 +1,5 @@
 import { githubFake } from "./data/github-fake";
 import { githubLive } from "./data/github-live";
-import { savedFake } from "./data/saved-fake";
 import { writerFake } from "./data/writer-fake";
 import { writerLive } from "./data/writer-live";
 import { toFacts } from "./domain/facts";
