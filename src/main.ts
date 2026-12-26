@@ -1,7 +1,5 @@
 import { githubFake } from "./data/github-fake";
 import { githubLive } from "./data/github-live";
-import { isValidLogin } from "./domain/login";
-import { activeDays, total } from "./domain/stats";
 import { savedFake } from "./data/saved-fake";
 import { writerFake } from "./data/writer-fake";
 import { writerLive } from "./data/writer-live";
