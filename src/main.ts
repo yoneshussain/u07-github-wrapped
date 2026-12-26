@@ -112,7 +112,9 @@ async function showSummary(year: Year): Promise<void> {
       longestStreak: longestStreak(year.days),
       topLanguage: topLanguage(year.repos),
     });
-
+    //Added so loading of summary is shown while waiting for the ai-generated summary
+    renderSummary(app, "Genererar din sammanfattning …");
+    
     const summary = await writer.write(facts);
 
     if (hasLeft()) return;
