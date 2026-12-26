@@ -1,6 +1,7 @@
 import { githubFake } from "./data/github-fake";
 import { savedFake } from "./data/saved-fake";
 import { writerFake } from "./data/writer-fake";
+import { writerLive } from "./data/writer-live";
 import { toFacts } from "./domain/facts";
 import { isValidLogin } from "./domain/login";
 import type { GitHubSource, SavedYears, Writer } from "./domain/ports";
@@ -28,15 +29,12 @@ import { navigate, startRouter, type Params } from "./ui/router";
 // main.ts är den enda filen som känner till alla delar.
 // Här väljs adaptrarna, och här kopplas vägarna till vyerna.
 
-// Än så länge finns bara de falska adaptrarna. När ni har skrivit de riktiga
-// väljer ni mellan dem här, till exempel med ?live i adressen:
-//
-//   const live = new URLSearchParams(location.search).has("live");
-//   const github: GitHubSource = live ? githubLive : githubFake;
-//
-// Samma sak gäller skribenten och de sparade åren.
+// Med ?live i adressen används den riktiga skribenten, annars den falska.
+// Exempel: http://localhost:5173/?live#/u/anna
+const live = new URLSearchParams(location.search).has("live");
+
 const github: GitHubSource = githubFake;
-const writer: Writer = writerFake;
+const writer: Writer = live ? writerLive : writerFake;
 const saved: SavedYears = savedFake;
 
 function findApp(): HTMLElement {
@@ -95,6 +93,11 @@ async function showYear(params: Params): Promise<void> {
 // Skribenten körs efter att statistiken syns. Går något fel här
 // ska statistiken stå kvar, därför har den ett eget try/catch.
 async function showSummary(year: Year): Promise<void> {
+  // Varje vy ritar nya element. Är rubriken utbytt när svaret kommer har
+  // användaren bytt sida, och då ska texten inte visas.
+  const heading = app.firstElementChild;
+  const hasLeft = () => app.firstElementChild !== heading;
+
   try {
     const facts = toFacts({
       login: year.login,
@@ -105,8 +108,10 @@ async function showSummary(year: Year): Promise<void> {
       topLanguage: topLanguage(year.repos),
     });
     const summary = await writer.write(facts);
+    if (hasLeft()) return;
     renderSummary(app, summary);
   } catch {
+    if (hasLeft()) return;
     renderSummary(app, "Sammanfattningen kunde inte hämtas just nu.");
   }
 }
