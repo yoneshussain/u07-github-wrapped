@@ -10,6 +10,13 @@ import type { GitHubSource } from "../domain/ports";
 
 export const githubFake: GitHubSource = {
   async getYear(login) {
+    if (login === "empty") {
+      return {
+        login,
+        days: [],
+        repos: [],
+      };
+    }
     return {
       login,
       days: [
