@@ -69,20 +69,32 @@ export function renderYear(
 
   activityMessage.className = "empty-state";
 
+  //Added to help with styling the existing button
+  const backButton = link("Ett år till", "#/");
+  backButton.className = "secondary-button";
+
   root.replaceChildren(
     text("h1", `${login}, året i kod`),
     ...(total === 0 ? [activityMessage] : []),
     statsContainer,
-    link("Ett år till", "#/"),
+    backButton,
   );
 }
 
 // Lägger till AI-texten under statistiken som redan syns.
 // Statistiken ritas först, texten kommer när skribenten har svarat.
 export function renderSummary(root: HTMLElement, summary: string): void {
+  const existingSummary = root.querySelector(".ai-summary");
+  existingSummary?.remove();
+  //Added to help with styling the summary section
+  const section = document.createElement("section");
+  section.className = "ai-summary";
+
+  const heading = text("h2", "Ditt år sammanfattat av AI");
   const paragraph = text("p", summary);
-  paragraph.className = "summary";
-  root.append(paragraph);
+
+  section.append(heading, paragraph);
+  root.append(section);
 }
 
 // Lägger till Spara-knappen under statistiken.

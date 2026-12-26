@@ -149,3 +149,45 @@ blockquote {
   border-radius: 8px;
   text-align: center;
 }
+
+/* Ett år till button */
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.1rem;
+  margin-right: 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.secondary-button:hover {
+  background-color: var(--bg);
+}
+
+/* AI summary */
+
+.ai-summary {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background-color: #f0f4ff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+
+.ai-summary h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.ai-summary p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--text);
+}

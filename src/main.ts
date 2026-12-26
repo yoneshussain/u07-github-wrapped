@@ -5,6 +5,7 @@ import { writerFake } from "./data/writer-fake";
 import { writerLive } from "./data/writer-live";
 import { toFacts } from "./domain/facts";
 import { isValidLogin } from "./domain/login";
+import { storageLocal } from "./data/saved-local";
 import type { GitHubSource, SavedYears, Writer } from "./domain/ports";
 import {
   activeDays,
@@ -42,7 +43,7 @@ const github: GitHubSource = live ? githubLive : githubFake;
 // Exempel: http://localhost:5173/?live#/u/anna
 
 const writer: Writer = live ? writerLive : writerFake;
-const saved: SavedYears = savedFake;
+const saved: SavedYears = storageLocal;
 
 function findApp(): HTMLElement {
   const element = document.querySelector<HTMLElement>("#app");
@@ -96,12 +97,10 @@ async function showYear(params: Params): Promise<void> {
     );
   }
 }
+// Skribenten körs efter att statistiken syns.
+// Går något fel ska statistiken stå kvar.
 
-// Skribenten körs efter att statistiken syns. Går något fel här
-// ska statistiken stå kvar, därför har den ett eget try/catch.
 async function showSummary(year: Year): Promise<void> {
-  // Varje vy ritar nya element. Är rubriken utbytt när svaret kommer har
-  // användaren bytt sida, och då ska texten inte visas.
   const heading = app.firstElementChild;
   const hasLeft = () => app.firstElementChild !== heading;
 
@@ -114,11 +113,17 @@ async function showSummary(year: Year): Promise<void> {
       longestStreak: longestStreak(year.days),
       topLanguage: topLanguage(year.repos),
     });
+    //Added so loading of summary is shown while waiting for the ai-generated summary
+    renderSummary(app, "Genererar din sammanfattning …");
+    
     const summary = await writer.write(facts);
+
     if (hasLeft()) return;
+
     renderSummary(app, summary);
   } catch {
     if (hasLeft()) return;
+
     renderSummary(app, "Sammanfattningen kunde inte hämtas just nu.");
   }
 }
