@@ -1,4 +1,7 @@
 import { githubFake } from "./data/github-fake";
+import { githubLive } from "./data/github-live";
+import { isValidLogin } from "./domain/login";
+import { activeDays, total } from "./domain/stats";
 import { savedFake } from "./data/saved-fake";
 import { writerFake } from "./data/writer-fake";
 import { writerLive } from "./data/writer-live";
@@ -29,11 +32,17 @@ import { navigate, startRouter, type Params } from "./ui/router";
 // main.ts är den enda filen som känner till alla delar.
 // Här väljs adaptrarna, och här kopplas vägarna till vyerna.
 
+// Än så länge finns bara den falska adaptern. När ni har skrivit den riktiga
+// väljer ni mellan dem här, till exempel med ?live i adressen:
+//
+const live = new URLSearchParams(location.search).has("live");
+const github: GitHubSource = live ? githubLive : githubFake;
+//
+// Samma sak gäller skribenten och de sparade åren.
+//const github: GitHubSource = githubFake;
 // Med ?live i adressen används den riktiga skribenten, annars den falska.
 // Exempel: http://localhost:5173/?live#/u/anna
-const live = new URLSearchParams(location.search).has("live");
 
-const github: GitHubSource = githubFake;
 const writer: Writer = live ? writerLive : writerFake;
 const saved: SavedYears = savedFake;
 
