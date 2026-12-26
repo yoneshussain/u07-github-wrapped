@@ -17,7 +17,7 @@ import {
 } from "./ui/render";
 import { navigate, startRouter, type Params } from "./ui/router";
 // import "./domain/stats.test";  // Testerna körs automatiskt när main.ts importeras
-
+import { storageLocal } from "./data/saved-local";
 
 // main.ts är den enda filen som känner till alla delar.
 // Här väljs adaptrarna, och här kopplas vägarna till vyerna.
@@ -69,6 +69,7 @@ async function showYear(params: Params): Promise<void> {
       bestDay(year.days),
       longestStreak(year.days),
       topLanguage(year.repos),
+      () => storageLocal.saveUser(year.login),
     );
   } catch (error) {
     renderError(
@@ -77,7 +78,6 @@ async function showYear(params: Params): Promise<void> {
     );
   }
 }
-
 // --- Allt annat ---
 
 function showNotFound(): void {

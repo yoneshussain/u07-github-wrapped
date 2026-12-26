@@ -46,6 +46,7 @@ export function renderYear(
   best: Day | null,
   streak: number,
   language: string | null,
+  onSave: () => void,
 ): void {
   const statsContainer = document.createElement("section");
   statsContainer.className = "stats-grid";
@@ -69,10 +70,14 @@ export function renderYear(
 
   activityMessage.className = "empty-state";
 
+  const saveButton = text("button", "Spara");
+  saveButton.addEventListener("click", onSave);
+
   root.replaceChildren(
     text("h1", `${login}, året i kod`),
     ...(total === 0 ? [activityMessage] : []),
     statsContainer,
+    saveButton,
     link("Ett år till", "#/"),
   );
 }
