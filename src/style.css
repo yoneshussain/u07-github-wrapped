@@ -1,193 +1,334 @@
-/* En enkel grund, så att sidan går att läsa. Designen är er. */
+/* Året i kod: en instrumentpanel med raka rutor i kolgrått, skifferblått och sten.
+   Kantigt kodtypsnitt för rubriker, etiketter och siffror, lugn sans för löptext. */
 
 :root {
-  --bg: #f7f7f5;
-  --surface: #ffffff;
-  --text: #1f1f1f;
-  --muted: #666666;
-  --border: #d9d9d4;
-  --accent: #2f5fd0;
-  --error: #c62828;
+  --bg: #121215;
+  --panel: #212124;
+  --blue: #546589;
+  --stone: #b3b2a8;
+  --text: #f1f0e6;
+  --muted: #a6a59d;
+  --line: #3b3b40;
+  --ink: #1a1a1d;
+
+  --sans: "Geist", system-ui, sans-serif;
+  --mono: "Kode Mono", ui-monospace, monospace;
 }
 
 * {
   box-sizing: border-box;
 }
 
+/* Texten växer lite på breda skärmar. Bredden begränsas i body. */
+html {
+  font-size: clamp(1rem, 0.85rem + 0.2vw, 1.25rem);
+}
+
 body {
   margin: 0 auto;
-  max-width: 40rem;
-  padding: 1.5rem 1rem 3rem;
+  max-width: 88rem;
+  min-height: 100vh;
+  padding: 1.25rem clamp(1.25rem, 2.5vw, 3rem) 2.5rem;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, sans-serif;
+  font-family: var(--sans);
   line-height: 1.5;
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Menyn: en länk längst till vänster och en längst till höger */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  text-transform: uppercase;
 }
 
 nav a {
-  font-weight: 700;
+  padding: 0.25rem 0;
   text-decoration: none;
 }
 
+nav a:hover {
+  text-decoration: underline;
+}
+
 main {
-  margin: 1.5rem 0;
-  padding: 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  display: flow-root;
 }
 
 h1 {
-  margin: 0 0 1rem;
-  font-size: 1.6rem;
-  line-height: 1.2;
+  margin: 2.5rem 0 1.5rem;
+  font-family: var(--mono);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+/* Startsidan: en stor blå ruta med titeln och en sökrad under.
+   :has(> form) gör att reglerna bara gäller sidan med formuläret. */
+
+main:has(> form) {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.75rem;
+  min-height: min(calc(100vh - 6.5rem), 40rem);
+  margin-top: 1rem;
+}
+
+main:has(> form) h1 {
+  display: flex;
+  align-items: flex-end;
+  min-height: 22rem;
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--blue)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 516 136' width='516' height='136'%3E%3Cpath fill='%23fff' opacity='.07' d='M0 0h16v16h-16zM0 40h16v16h-16zM0 80h16v16h-16zM0 120h16v16h-16zM20 0h16v16h-16zM20 20h16v16h-16zM20 40h16v16h-16zM20 60h16v16h-16zM20 80h16v16h-16zM20 100h16v16h-16zM20 120h16v16h-16zM40 40h16v16h-16zM40 60h16v16h-16zM40 80h16v16h-16zM40 100h16v16h-16zM40 120h16v16h-16zM60 80h16v16h-16zM60 100h16v16h-16zM60 120h16v16h-16zM80 0h16v16h-16zM80 20h16v16h-16zM80 80h16v16h-16zM80 100h16v16h-16zM80 120h16v16h-16zM100 20h16v16h-16zM100 40h16v16h-16zM100 80h16v16h-16zM100 100h16v16h-16zM100 120h16v16h-16zM120 40h16v16h-16zM120 60h16v16h-16zM120 80h16v16h-16zM140 40h16v16h-16zM140 60h16v16h-16zM140 80h16v16h-16zM140 100h16v16h-16zM160 40h16v16h-16zM160 60h16v16h-16zM160 80h16v16h-16zM160 100h16v16h-16zM160 120h16v16h-16zM180 0h16v16h-16zM180 20h16v16h-16zM180 120h16v16h-16zM200 20h16v16h-16zM200 60h16v16h-16zM200 80h16v16h-16zM200 100h16v16h-16zM200 120h16v16h-16zM220 0h16v16h-16zM220 40h16v16h-16zM220 100h16v16h-16zM240 0h16v16h-16zM240 20h16v16h-16zM240 40h16v16h-16zM240 60h16v16h-16zM240 80h16v16h-16zM260 60h16v16h-16zM260 100h16v16h-16zM280 20h16v16h-16zM280 60h16v16h-16zM280 80h16v16h-16zM300 80h16v16h-16zM300 120h16v16h-16zM320 20h16v16h-16zM320 80h16v16h-16zM320 120h16v16h-16zM340 60h16v16h-16zM340 100h16v16h-16zM360 60h16v16h-16zM360 80h16v16h-16zM360 100h16v16h-16zM360 120h16v16h-16zM380 40h16v16h-16zM380 60h16v16h-16zM380 100h16v16h-16zM400 40h16v16h-16zM400 100h16v16h-16zM420 0h16v16h-16zM440 40h16v16h-16zM460 0h16v16h-16zM460 40h16v16h-16zM480 20h16v16h-16zM480 80h16v16h-16zM480 100h16v16h-16zM500 20h16v16h-16z'/%3E%3Cpath fill='%23fff' opacity='.16' d='M0 20h16v16h-16zM40 20h16v16h-16zM60 40h16v16h-16zM100 0h16v16h-16zM100 60h16v16h-16zM120 100h16v16h-16zM120 120h16v16h-16zM140 120h16v16h-16zM160 0h16v16h-16zM180 40h16v16h-16zM180 60h16v16h-16zM180 80h16v16h-16zM180 100h16v16h-16zM200 0h16v16h-16zM200 40h16v16h-16zM220 20h16v16h-16zM220 60h16v16h-16zM240 100h16v16h-16zM240 120h16v16h-16zM260 0h16v16h-16zM260 20h16v16h-16zM260 80h16v16h-16zM280 100h16v16h-16zM300 0h16v16h-16zM300 20h16v16h-16zM300 40h16v16h-16zM300 100h16v16h-16zM320 40h16v16h-16zM320 60h16v16h-16zM320 100h16v16h-16zM340 20h16v16h-16zM340 120h16v16h-16zM360 20h16v16h-16zM380 0h16v16h-16zM380 80h16v16h-16zM380 120h16v16h-16zM400 20h16v16h-16zM400 60h16v16h-16zM400 80h16v16h-16zM420 20h16v16h-16zM420 40h16v16h-16zM420 80h16v16h-16zM420 120h16v16h-16zM440 0h16v16h-16zM440 20h16v16h-16zM440 60h16v16h-16zM440 80h16v16h-16zM440 100h16v16h-16zM440 120h16v16h-16zM460 20h16v16h-16zM460 60h16v16h-16zM460 120h16v16h-16zM480 0h16v16h-16zM480 40h16v16h-16zM500 60h16v16h-16zM500 80h16v16h-16z'/%3E%3Cpath fill='%23212124' opacity='.75' d='M0 60h16v16h-16zM0 100h16v16h-16zM60 20h16v16h-16zM60 60h16v16h-16zM120 0h16v16h-16zM120 20h16v16h-16zM160 20h16v16h-16zM220 80h16v16h-16zM220 120h16v16h-16zM260 120h16v16h-16zM280 0h16v16h-16zM280 40h16v16h-16zM280 120h16v16h-16zM300 60h16v16h-16zM320 0h16v16h-16zM340 0h16v16h-16zM340 40h16v16h-16zM340 80h16v16h-16zM380 20h16v16h-16zM400 120h16v16h-16zM420 60h16v16h-16zM420 100h16v16h-16zM480 60h16v16h-16zM500 0h16v16h-16zM500 40h16v16h-16zM500 120h16v16h-16z'/%3E%3Cpath fill='%23f1f0e6' d='M40 0h16v16h-16zM60 0h16v16h-16zM80 40h16v16h-16zM80 60h16v16h-16zM140 0h16v16h-16zM140 20h16v16h-16zM260 40h16v16h-16zM360 0h16v16h-16zM360 40h16v16h-16zM400 0h16v16h-16zM460 80h16v16h-16zM460 100h16v16h-16zM480 120h16v16h-16zM500 100h16v16h-16z'/%3E%3C/svg%3E")
+    right 1.25rem top 1.25rem / auto 58% no-repeat;
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.08em;
 }
 
 form {
   display: grid;
-  gap: 1rem;
-  justify-items: start;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--panel);
 }
 
-input,
-button {
-  font: inherit;
+label {
+  display: grid;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
-input:not([type="radio"]) {
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-fieldset {
-  margin: 0;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-button {
-  padding: 0.5rem 1.1rem;
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0;
   border: 0;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 600;
+  border-bottom: 2px solid var(--muted);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--stone);
+  font: inherit;
+  font-size: clamp(1.5rem, 5vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+input:focus {
+  border-color: var(--text);
+  outline: none;
+}
+
+form button {
+  margin: 0;
+  padding: 1.25rem 2rem;
+  font-size: 1.125rem;
+}
+
+@media (max-width: 40rem) {
+  main:has(> form) h1 {
+    background-size: calc(100% - 2.5rem) auto;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Knappar */
+
+button,
+.secondary-button {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: var(--text);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
   cursor: pointer;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.secondary-button {
+  border-color: var(--muted);
+  background: transparent;
+  color: var(--text);
 }
 
-blockquote {
-  margin: 1rem 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--accent);
+button:hover,
+.secondary-button:hover {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--text);
 }
 
-.number {
-  margin: 0;
-  font-size: 2.2rem;
-  font-weight: 700;
-}
-
-.error {
-  color: var(--error);
-}
-
-#source {
+button:disabled {
+  border-color: var(--line);
+  background: transparent;
   color: var(--muted);
-  font-size: 0.9rem;
+  cursor: default;
 }
 
-/* Statistics cards */
+/* Statistiken: en stor ruta med totalen och fyra mindre bredvid */
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin: 1.5rem 0;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
 }
 
 .stats-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 14.5rem;
+  padding: 1.25rem;
+  background: var(--panel);
 }
 
-.stats-card h2 {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--muted);
+.stats-card h2,
+.ai-summary h2 {
   margin: 0;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
-.stats-value {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin: 0.75rem 0;
+.stats-card p {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
 }
 
-.stats-card:last-child {
-  grid-column: 1 / -1;
+.stats-card .stats-value {
+  margin-top: auto;
+  font-size: 2.125rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+
+/* Rutorna är dekoration i samma form som GitHubs bidragskalender */
+.stats-card:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: var(--panel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 516 136'%3E%3Cpath fill='%23fff' opacity='.07' d='M0 0h16v16h-16zM0 40h16v16h-16zM0 80h16v16h-16zM0 120h16v16h-16zM20 0h16v16h-16zM20 20h16v16h-16zM20 40h16v16h-16zM20 60h16v16h-16zM20 80h16v16h-16zM20 100h16v16h-16zM20 120h16v16h-16zM40 40h16v16h-16zM40 60h16v16h-16zM40 80h16v16h-16zM40 100h16v16h-16zM40 120h16v16h-16zM60 80h16v16h-16zM60 100h16v16h-16zM60 120h16v16h-16zM80 0h16v16h-16zM80 20h16v16h-16zM80 80h16v16h-16zM80 100h16v16h-16zM80 120h16v16h-16zM100 20h16v16h-16zM100 40h16v16h-16zM100 80h16v16h-16zM100 100h16v16h-16zM100 120h16v16h-16zM120 40h16v16h-16zM120 60h16v16h-16zM120 80h16v16h-16zM140 40h16v16h-16zM140 60h16v16h-16zM140 80h16v16h-16zM140 100h16v16h-16zM160 40h16v16h-16zM160 60h16v16h-16zM160 80h16v16h-16zM160 100h16v16h-16zM160 120h16v16h-16zM180 0h16v16h-16zM180 20h16v16h-16zM180 120h16v16h-16zM200 20h16v16h-16zM200 60h16v16h-16zM200 80h16v16h-16zM200 100h16v16h-16zM200 120h16v16h-16zM220 0h16v16h-16zM220 40h16v16h-16zM220 100h16v16h-16zM240 0h16v16h-16zM240 20h16v16h-16zM240 40h16v16h-16zM240 60h16v16h-16zM240 80h16v16h-16zM260 60h16v16h-16zM260 100h16v16h-16zM280 20h16v16h-16zM280 60h16v16h-16zM280 80h16v16h-16zM300 80h16v16h-16zM300 120h16v16h-16zM320 20h16v16h-16zM320 80h16v16h-16zM320 120h16v16h-16zM340 60h16v16h-16zM340 100h16v16h-16zM360 60h16v16h-16zM360 80h16v16h-16zM360 100h16v16h-16zM360 120h16v16h-16zM380 40h16v16h-16zM380 60h16v16h-16zM380 100h16v16h-16zM400 40h16v16h-16zM400 100h16v16h-16zM420 0h16v16h-16zM440 40h16v16h-16zM460 0h16v16h-16zM460 40h16v16h-16zM480 20h16v16h-16zM480 80h16v16h-16zM480 100h16v16h-16zM500 20h16v16h-16z'/%3E%3Cpath fill='%23b3b2a8' opacity='.35' d='M0 20h16v16h-16zM40 20h16v16h-16zM60 40h16v16h-16zM100 0h16v16h-16zM100 60h16v16h-16zM120 100h16v16h-16zM120 120h16v16h-16zM140 120h16v16h-16zM160 0h16v16h-16zM180 40h16v16h-16zM180 60h16v16h-16zM180 80h16v16h-16zM180 100h16v16h-16zM200 0h16v16h-16zM200 40h16v16h-16zM220 20h16v16h-16zM220 60h16v16h-16zM240 100h16v16h-16zM240 120h16v16h-16zM260 0h16v16h-16zM260 20h16v16h-16zM260 80h16v16h-16zM280 100h16v16h-16zM300 0h16v16h-16zM300 20h16v16h-16zM300 40h16v16h-16zM300 100h16v16h-16zM320 40h16v16h-16zM320 60h16v16h-16zM320 100h16v16h-16zM340 20h16v16h-16zM340 120h16v16h-16zM360 20h16v16h-16zM380 0h16v16h-16zM380 80h16v16h-16zM380 120h16v16h-16zM400 20h16v16h-16zM400 60h16v16h-16zM400 80h16v16h-16zM420 20h16v16h-16zM420 40h16v16h-16zM420 80h16v16h-16zM420 120h16v16h-16zM440 0h16v16h-16zM440 20h16v16h-16zM440 60h16v16h-16zM440 80h16v16h-16zM440 100h16v16h-16zM440 120h16v16h-16zM460 20h16v16h-16zM460 60h16v16h-16zM460 120h16v16h-16zM480 0h16v16h-16zM480 40h16v16h-16zM500 60h16v16h-16zM500 80h16v16h-16z'/%3E%3Cpath fill='%23586a91' d='M0 60h16v16h-16zM0 100h16v16h-16zM60 20h16v16h-16zM60 60h16v16h-16zM120 0h16v16h-16zM120 20h16v16h-16zM160 20h16v16h-16zM220 80h16v16h-16zM220 120h16v16h-16zM260 120h16v16h-16zM280 0h16v16h-16zM280 40h16v16h-16zM280 120h16v16h-16zM300 60h16v16h-16zM320 0h16v16h-16zM340 0h16v16h-16zM340 40h16v16h-16zM340 80h16v16h-16zM380 20h16v16h-16zM400 120h16v16h-16zM420 60h16v16h-16zM420 100h16v16h-16zM480 60h16v16h-16zM500 0h16v16h-16zM500 40h16v16h-16zM500 120h16v16h-16z'/%3E%3Cpath fill='%23b3b2a8' d='M40 0h16v16h-16zM60 0h16v16h-16zM80 40h16v16h-16zM80 60h16v16h-16zM140 0h16v16h-16zM140 20h16v16h-16zM260 40h16v16h-16zM360 0h16v16h-16zM360 40h16v16h-16zM400 0h16v16h-16zM460 80h16v16h-16zM460 100h16v16h-16zM480 120h16v16h-16zM500 100h16v16h-16z'/%3E%3C/svg%3E")
+    center top 4rem / calc(100% - 2.5rem) auto no-repeat;
+}
+
+.stats-card:nth-child(1) .stats-value {
+  font-size: clamp(4.5rem, 20vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.stats-card:nth-child(3) {
+  background: var(--blue);
+}
+
+.stats-card:nth-child(4) {
+  background: var(--stone);
+  color: var(--ink);
+}
+
+@media (max-width: 60rem) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-card {
+    min-height: 10rem;
+    padding: 1rem;
+  }
+
+  .stats-card .stats-value {
+    font-size: clamp(1.25rem, 5.6vw, 2.125rem);
+  }
+
+  .stats-card:nth-child(1) {
+    grid-row: auto;
+    padding-top: 1rem;
+    min-height: calc(27vw + 13rem);
+  }
 }
 
 .empty-state {
-  padding: 1rem;
-  background: var(--bg);
+  margin: 0 0 1.25rem;
   color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  text-align: center;
 }
 
-/* Ett år till button */
-
-.secondary-button {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1.1rem;
-  margin-right: 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s;
-}
-
-.secondary-button:hover {
-  background-color: var(--bg);
-}
-
-/* AI summary */
+/* AI-texten */
 
 .ai-summary {
-  margin-top: 1.5rem;
-  padding: 1.5rem;
-  background-color: #f0f4ff;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: 12px;
-}
-
-.ai-summary h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.2rem;
-  color: var(--accent);
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background: var(--panel);
 }
 
 .ai-summary p {
+  max-width: 48em;
+  margin: 2rem 0 0;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  line-height: 1.45;
+}
+
+/* Sparade år */
+
+main ul {
+  display: grid;
+  gap: 0.75rem;
   margin: 0;
-  line-height: 1.7;
-  color: var(--text);
+  padding: 0;
+  list-style: none;
+}
+
+main li a {
+  display: block;
+  padding: 1.25rem;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+main li a:hover {
+  background: var(--blue);
+}
+
+.error {
+  font-size: 1.125rem;
 }
