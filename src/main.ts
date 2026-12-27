@@ -30,18 +30,13 @@ import { navigate, startRouter, type Params } from "./ui/router";
 // main.ts är den enda filen som känner till alla delar.
 // Här väljs adaptrarna, och här kopplas vägarna till vyerna.
 
-// Än så länge finns bara den falska adaptern. När ni har skrivit den riktiga
-// väljer ni mellan dem här, till exempel med ?live i adressen:
-//
-const live = new URLSearchParams(location.search).has("live");
-const github: GitHubSource = live ? githubLive : githubFake;
-//
-// Samma sak gäller skribenten och de sparade åren.
-//const github: GitHubSource = githubFake;
-// Med ?live i adressen används den riktiga skribenten, annars den falska.
-// Exempel: http://localhost:5173/?live#/u/anna
+// Appen använder riktig data. Med ?fake i adressen används testdatan i stället,
+// så att vi kan utveckla utan nycklar och utan att slösa på gratisanropen.
+// Exempel: http://localhost:5173/?fake#/u/anna
+const fake = new URLSearchParams(location.search).has("fake");
 
-const writer: Writer = live ? writerLive : writerFake;
+const github: GitHubSource = fake ? githubFake : githubLive;
+const writer: Writer = fake ? writerFake : writerLive;
 const saved: SavedYears = storageLocal;
 
 function findApp(): HTMLElement {
@@ -114,7 +109,7 @@ async function showSummary(year: Year): Promise<void> {
     });
     //Added so loading of summary is shown while waiting for the ai-generated summary
     renderSummary(app, "Genererar din sammanfattning …");
-    
+
     const summary = await writer.write(facts);
 
     if (hasLeft()) return;
