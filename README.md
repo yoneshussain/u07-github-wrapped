@@ -1,5 +1,5 @@
 # Året i kod (GitHub Wrapped) – Av Yones, Abiha och Kevin
-**Året i kod** är en app som sammanfattar den valda användarens GitHub aktivitet under året 2026. Användaren skriver in sitt GitHub användarnamn och därefter ser man full statistik äver årets kodande, bland annat hur många bidrag man har, användarens bästa dag, den längsta sviten man haft, samt det mest använda programmeringsspråket. 
+**Året i kod** är en app som sammanfattar den valda användarens Github aktivitet under året 2026. Användaren skriver in sitt Github namn och så ser man full statistik över 2026 kodande, bland annat hur många bidrag man har, användarens bästa dag, den längsta sviten man haft, samt det mest använda programmeringsspråket. 
 Appen använder också en AI modell för att skapa en kort sammanfattning av året, baserat på vilket resultat man får i statistiken. Det går också att spara ett användarnamn i webbläsaren, för att direkt komma åt det genom sidan *Sparade*. 
 
 **Publicerad app:** https://u07-github-wrapped.netlify.app/#/
